@@ -1,7 +1,7 @@
 // Datos de invitados (150 nombres con mesa y asiento)
 const invitados = [
-    { nombre: "Ana María López", mesa: 1, asiento: 3 },
-    { nombre: "Carlos Rodríguez", mesa: 1, asiento: 5 },
+    { nombre: "Fernando Monasterio", mesa: 1, asiento: 3 },
+    { nombre: "Karen Rosales", mesa: 1, asiento: 5 },
     { nombre: "María González", mesa: 1, asiento: 7 },
     { nombre: "José Pérez", mesa: 1, asiento: 9 },
     { nombre: "Laura Martínez", mesa: 1, asiento: 12 },
@@ -50,8 +50,8 @@ const invitados = [
     { nombre: "Alfonso Iglesias", mesa: 10, asiento: 9 },
     { nombre: "Celia Santiago", mesa: 10, asiento: 12 },
     { nombre: "Marcos Duran", mesa: 10, asiento: 15 },
-    { nombre: "Verónica Benítez", mesa: 1, asiento: 1 },
-    { nombre: "Guillermo Vargas", mesa: 1, asiento: 2 },
+    { nombre: "Jordi Salas", mesa: 1, asiento: 1 },
+    { nombre: "Leidy de Salas", mesa: 1, asiento: 2 },
     { nombre: "Rocío Jiménez", mesa: 1, asiento: 4 },
     { nombre: "Ignacio Arias", mesa: 1, asiento: 6 },
     { nombre: "Natalia Ferrer", mesa: 1, asiento: 8 },
