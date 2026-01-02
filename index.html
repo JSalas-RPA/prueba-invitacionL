@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Boda de Jordi & Leidy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navegacion" id="navegacion">
+        <ul>
+            <li><a href="#bienvenida" data-target="bienvenida">Inicio</a></li>
+            <li><a href="#confirmacion" data-target="confirmacion">Mi Lugar</a></li>
+            <li><a href="#detalles" data-target="detalles">Detalles</a></li>
+            <li><a href="#galeria" data-target="galeria">Galería</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Sección de Bienvenida con imagen de boda -->
+    <section class="seccion" id="bienvenida">
+        <div class="contenedor">
+            <div class="logo-boda fade-in">
+                <div class="anillos float">
+                    <i class="fas fa-ring"></i>
+                </div>
+                <h1 class="nombres-novios">Jordi & Leidy</h1>
+                <div class="separador"></div>
+                <h2 class="fecha-boda">20 de Septiembre de 2026</h2>
+            </div>
+            
+            <!-- Temporizador -->
+            <div class="temporizador fade-in">
+                <div class="temporizador-item">
+                    <div class="temporizador-numero" id="dias">000</div>
+                    <div class="temporizador-texto">Días</div>
+                </div>
+                <div class="temporizador-item">
+                    <div class="temporizador-numero" id="horas">00</div>
+                    <div class="temporizador-texto">Horas</div>
+                </div>
+                <div class="temporizador-item">
+                    <div class="temporizador-numero" id="minutos">00</div>
+                    <div class="temporizador-texto">Minutos</div>
+                </div>
+                <div class="temporizador-item">
+                    <div class="temporizador-numero" id="segundos">00</div>
+                    <div class="temporizador-texto">Segundos</div>
+                </div>
+            </div>
+            
+            <!-- Formulario de acceso mejorado -->
+            <div class="acceso-invitado fade-in">
+                <h3>Confirma tu asistencia</h3>
+                <p class="instruccion-acceso">
+                    Ingresa tu nombre, apellido o ambos para acceder a tu invitación personalizada
+                </p>
+                
+                <div class="input-container">
+                    <input type="text" id="nombre-invitado" placeholder="Ej: Ana, López, o Ana López">
+                    <div class="sugerencias-container" id="sugerencias"></div>
+                </div>
+                
+                <button class="btn-acceder" id="btn-acceder">
+                    <span>Ver mi invitación</span>
+                </button>
+                
+                <div class="mensaje-error" id="mensaje-error">
+                    Nombre no encontrado. Por favor, intenta con otro nombre o apellido.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Confirmación con Mapa de Mesas -->
+    <section class="seccion oculto" id="confirmacion">
+        <div class="contenedor">
+            <div class="info-invitado">
+                <h2>¡Bienvenido, <span id="nombre-personalizado">Invitado</span>!</h2>
+                <p class="texto-invitacion">Estás cordialmente invitado a la celebración del matrimonio de</p>
+                <h3 class="nombres-novios-secundario">Jordi Salas & Leidy Rosales</h3>
+                
+                <div class="mesa-asignada pulse">
+                    <i class="fas fa-chair icono-mesa"></i>
+                    <span>Tu mesa asignada: <strong id="mesa-asignada">-</strong></span>
+                    <span class="asiento-asignado" id="asiento-asignado">Asiento: -</span>
+                </div>
+                
+                <p class="texto-descripcion">
+                    A continuación, puedes ver el mapa del salón para ubicar tu mesa y asiento asignado. 
+                    Usa los controles para acercar, alejar o arrastrar el mapa.
+                </p>
+            </div>
+            
+            <!-- Mapa interactivo de mesas - Optimizado para móvil -->
+            <div class="mapa-mesas-container">
+                <div class="mapa-mesas-header">
+                    <h3>Mapa del Salón - Ubica tu lugar</h3>
+                    <div class="controles-mapa">
+                        <button class="btn-control" id="btn-zoom-in">
+                            <i class="fas fa-search-plus"></i> <span class="texto-boton">Acercar</span>
+                        </button>
+                        <button class="btn-control" id="btn-zoom-out">
+                            <i class="fas fa-search-minus"></i> <span class="texto-boton">Alejar</span>
+                        </button>
+                        <button class="btn-control" id="btn-reset">
+                            <i class="fas fa-sync-alt"></i> <span class="texto-boton">Reiniciar</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mapa-mesas" id="mapa-mesas">
+                    <!-- Las mesas, asientos y áreas se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="leyenda-mapa">
+                    <div class="leyenda-item">
+                        <div class="leyenda-color" style="background-color: var(--dorado);"></div>
+                        <span>Tu asiento</span>
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="leyenda-color" style="background-color: var(--verde-suave);"></div>
+                        <span>Asientos ocupados</span>
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="leyenda-color" style="background-color: var(--gris-claro);"></div>
+                        <span>Asientos disponibles</span>
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="leyenda-color" style="background-color: rgba(138, 174, 146, 0.1); border: 2px dashed rgba(138, 174, 146, 0.5);"></div>
+                        <span>Áreas del evento</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Detalles del evento -->
+    <section class="seccion oculto" id="detalles">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Detalles de la Celebración</h2>
+            <p class="subtitulo-seccion">
+                Cada momento de este día ha sido cuidadosamente planeado para crear una experiencia inolvidable 
+                llena de amor, alegría y momentos especiales que atesoraremos para siempre.
+            </p>
+            
+            <div class="detalles-container">
+                <div class="detalle-item">
+                    <div class="detalle-icono">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <h3>Ceremonia</h3>
+                    <p class="texto-detalle">
+                        La ceremonia religiosa se llevará a cabo en la hermosa Capilla Santa María de la Hacienda Los Álamos 
+                        a las 16:00 horas. La ceremonia tendrá una duración aproximada de 45 minutos.
+                    </p>
+                    <p class="info-detalle">
+                        <i class="fas fa-clock icono-detalle"></i> 16:00 - 16:45 horas
+                    </p>
+                </div>
+                
+                <div class="detalle-item">
+                    <div class="detalle-icono">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h3>Recepción</h3>
+                    <p class="texto-detalle">
+                        Después de la ceremonia, los invitados disfrutarán de un cóctel de bienvenida con bebidas 
+                        y aperitivos, seguido de una cena gourmet de tres tiempos con opciones vegetarianas y sin gluten.
+                    </p>
+                    <p class="info-detalle">
+                        <i class="fas fa-utensils icono-detalle"></i> Menú gourmet
+                    </p>
+                </div>
+                
+                <div class="detalle-item">
+                    <div class="detalle-icono">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Música y Baile</h3>
+                    <p class="texto-detalle">
+                        La banda en vivo "Los Románticos" amenizará la recepción, seguida de un DJ para bailar 
+                        hasta la madrugada. ¡No olvides tus zapatos de baile!
+                    </p>
+                    <p class="info-detalle">
+                        <i class="fas fa-guitar icono-detalle"></i> Banda en vivo + DJ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Galería y subida de fotos -->
+    <section class="seccion oculto" id="galeria">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Comparte tus Momentos</h2>
+            <p class="subtitulo-seccion">
+                Ayúdanos a capturar la magia de este día especial subiendo tus fotos favoritas. 
+                Todas las imágenes se guardarán en un álbum compartido para que todos los invitados puedan revivir los mejores momentos.
+            </p>
+            
+            <div class="subir-imagen">
+                <h3 class="titulo-subir">Subir una foto</h3>
+                
+                <div class="input-archivo" id="area-subida">
+                    <i class="fas fa-cloud-upload-alt fa-4x icono-subida"></i>
+                    <p class="texto-subida">Arrastra y suelta tu foto aquí o haz clic para seleccionar</p>
+                    <p class="info-subida">Formatos: JPG, PNG, GIF (máx. 5MB)</p>
+                    <input type="file" id="input-foto" accept="image/*" style="display: none;">
+                </div>
+                
+                <div id="vista-previa" style="display: none; margin-bottom: 30px; text-align: center;">
+                    <img id="imagen-previa" src="#" alt="Vista previa" class="imagen-previa">
+                </div>
+                
+                <button class="btn-subir" id="btn-subir-foto">
+                    <i class="fas fa-upload icono-subir"></i> Subir foto
+                </button>
+                
+                <div class="mensaje-exito" id="mensaje-exito">
+                    <i class="fas fa-check-circle icono-exito"></i>
+                    ¡Foto subida exitosamente! Gracias por compartir este momento especial con nosotros.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="oculto" id="footer">
+        <div class="contenedor">
+            <h3 class="titulo-footer">Jordi & Leidy</h3>
+            <p class="fecha-footer">20 de Septiembre de 2026</p>
+            
+            <div class="frase-amor">
+                "El amor no se mira, se siente, y aún más, se vive. Hoy comenzamos a vivir nuestro amor para siempre."
+            </div>
+            
+            <div class="info-footer">
+                <p class="ubicacion">Hacienda Los Álamos, Valle de Bravo | 16:00 horas</p>
+                <p class="contacto">Para confirmaciones adicionales: contacto@bodajordiyleidy.com | Tel: +52 55 1234 5678</p>
+                <p class="firma">
+                    Con amor, Jordi y Leidy
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="invitados.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
